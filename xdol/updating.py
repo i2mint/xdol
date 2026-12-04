@@ -154,8 +154,9 @@ class UpdateDecider(Protocol):
             key: The key being considered
             target_info: Comparison info for target, ``missing`` if key not in target
             source_info: Comparison info for source, ``missing`` if key not in source
-            (``missing`` is :data:`MISSING` if ``update_with_policy(missing=MISSING)``,
-            the future default, and ``None`` for now otherwise; see i2mint/xdol#47)
+            (``missing`` is :data:`MISSING` by default, or whatever
+            ``update_with_policy(missing=...)`` was given, e.g. ``None``; see
+            i2mint/xdol#47)
 
         Returns:
             KeyDecision indicating what to do with this key
@@ -342,26 +343,6 @@ def _get_standard_policy(policy: DefaultPolicy | str) -> _StandardPolicy:
         raise ValueError(f"Unknown policy: {policy}") from None
 
 
-class _MissingNotGiven:
-    """Default of ``update_with_policy(missing=)``: ``None``, with a FutureWarning
-    for custom deciders (i2mint/xdol#47)."""
-
-    def __repr__(self):
-        return "<None, with a FutureWarning>"
-
-    def __reduce__(self):  # stays the one sentinel through pickle and deepcopy
-        return "_MISSING_NOT_GIVEN"
-
-
-_MISSING_NOT_GIVEN = _MissingNotGiven()
-_LEGACY_MISSING_WARNING = (
-    "A custom decider given to update_with_policy gets None as the info of an absent "
-    "key, which it cannot tell from a present key whose info is None. A future xdol "
-    "will give it MISSING instead. Pass missing=MISSING (recommended) or missing=None "
-    "to choose now and silence this warning (i2mint/xdol#47)."
-)
-
-
 def union_iter(*iterables: Iterable[T]) -> Generator[T, None, None]:
     """
     Generator yielding unique hashable items from an iterable of iterables.
@@ -416,7 +397,7 @@ def update_with_policy(
     source_key_info: KeyInfoExtractor | None = None,
     keys_to_consider: KeysToConsider = _just_source_keys,
     verbose: bool | Callable[[K, KeyDecision], Any] = False,
-    missing: Any = _MISSING_NOT_GIVEN,
+    missing: Any = MISSING,
 ) -> dict[str, int]:
     """
     Update a target mapping with values from a source mapping using a customizable policy.
@@ -435,12 +416,11 @@ def update_with_policy(
         verbose: If True, will print debug information, if callable, call with
             (key, decision) on each key that is looped over
         missing: What a *custom* decider gets as the info of a key absent from a
-            mapping. ``None`` (the default, for now, with a ``FutureWarning``) can't be
-            told from a present key whose info is ``None``; pass :data:`MISSING` to
-            tell them apart, as a future version will by default (i2mint/xdol#21,
-            #47). The standard policies always use ``MISSING`` and, when they look at
-            presence only, read no value or info to decide (any key infos given are
-            not called).
+            mapping. The default is :data:`MISSING`, which can be told from a present
+            key whose info is ``None``; pass ``missing=None`` for the behaviour before
+            i2mint/xdol#47 (#21). The standard policies always use ``MISSING`` and,
+            when they look at presence only, read no value or info to decide (any key
+            infos given are not called).
 
     Returns:
         Dictionary with statistics about the update operation
@@ -476,9 +456,6 @@ def update_with_policy(
             target_key_info = source_key_info = _present
     elif callable(policy):
         decider = policy
-        if missing is _MISSING_NOT_GIVEN:
-            warnings.warn(_LEGACY_MISSING_WARNING, FutureWarning, stacklevel=2)
-            missing = None
     else:
         raise ValueError(f"Unknown policy: {policy}")
 
