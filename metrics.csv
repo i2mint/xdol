@@ -1,22 +1,20 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-04T20:14:26.253957Z
-commit_sha,075fc0887c12dde094c4ad977d8688778072e012
-commit_message,"update_with_policy: custom deciders get MISSING by default (contract step of #21)
-
-Closes #47"
+timestamp,2026-12-04T20:14:52.759833Z
+commit_sha,a39e0011a5762f8dc2a1d6668dbc85a384a50d06
+commit_message,Docs: MISSING is the default; no 'pre-0.2'
 python_version,3.10
 metrics.umpyre_stats.num_functions,7400
 metrics.umpyre_stats.num_classes,1711
-metrics.umpyre_stats.total_lines,272279
+metrics.umpyre_stats.total_lines,272280
 metrics.umpyre_stats.empty_lines,35323
 metrics.umpyre_stats.comment_lines,15138
-metrics.umpyre_stats.docs_lines,40006
-metrics.umpyre_stats.function_lines,122963
-metrics.umpyre_stats.empty_lines_ratio,0.12973090102431697
-metrics.umpyre_stats.comment_lines_ratio,0.05559738356612152
-metrics.umpyre_stats.function_lines_ratio,0.4516066240877923
-metrics.umpyre_stats.mean_lines_per_function,16.616621621621622
+metrics.umpyre_stats.docs_lines,40007
+metrics.umpyre_stats.function_lines,122964
+metrics.umpyre_stats.empty_lines_ratio,0.1297304245629499
+metrics.umpyre_stats.comment_lines_ratio,0.05559717937417365
+metrics.umpyre_stats.function_lines_ratio,0.4516086381665932
+metrics.umpyre_stats.mean_lines_per_function,16.616756756756757
 metrics.umpyre_stats.files_analyzed,602
 metrics.umpyre_stats.pypi_version,0.1.45
 metrics.workflow_status.last_run_status,success
@@ -38,4 +36,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,4.571112871170044
+collection_duration_seconds,3.4535834789276123

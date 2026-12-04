@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 4.571112871170044,
-  "commit_message": "update_with_policy: custom deciders get MISSING by default (contract step of #21)\n\nCloses #47",
-  "commit_sha": "075fc0887c12dde094c4ad977d8688778072e012",
+  "collection_duration_seconds": 3.4535834789276123,
+  "commit_message": "Docs: MISSING is the default; no 'pre-0.2'",
+  "commit_sha": "a39e0011a5762f8dc2a1d6668dbc85a384a50d06",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -12,18 +12,18 @@
     },
     "umpyre_stats": {
       "comment_lines": 15138,
-      "comment_lines_ratio": 0.05559738356612152,
-      "docs_lines": 40006,
+      "comment_lines_ratio": 0.05559717937417365,
+      "docs_lines": 40007,
       "empty_lines": 35323,
-      "empty_lines_ratio": 0.12973090102431697,
+      "empty_lines_ratio": 0.1297304245629499,
       "files_analyzed": 602,
-      "function_lines": 122963,
-      "function_lines_ratio": 0.4516066240877923,
-      "mean_lines_per_function": 16.616621621621622,
+      "function_lines": 122964,
+      "function_lines_ratio": 0.4516086381665932,
+      "mean_lines_per_function": 16.616756756756757,
       "num_classes": 1711,
       "num_functions": 7400,
       "pypi_version": "0.1.45",
-      "total_lines": 272279
+      "total_lines": 272280
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-04T20:14:26.253957Z",
+  "timestamp": "2026-12-04T20:14:52.759833Z",
   "workflow_status": {}
 }
