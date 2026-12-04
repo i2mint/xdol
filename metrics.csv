@@ -1,8 +1,10 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-04T20:15:14.644384Z
-commit_sha,257adcb44494d033159ca6d4f21462168436c5d6
-commit_message,Merge a39e0011a5762f8dc2a1d6668dbc85a384a50d06 into 2a8725a80cf4e62859fa9271971f9860efdf26f7
+timestamp,2026-12-04T20:16:29.309453Z
+commit_sha,5a989def825482354fe346c19e86b5d214951183
+commit_message,"update_with_policy: custom deciders get MISSING by default (#67)
+
+Contract step of #21: custom deciders get MISSING by default; FutureWarning removed. Closes #47. [bump minor]"
 python_version,3.10
 metrics.umpyre_stats.num_functions,7400
 metrics.umpyre_stats.num_classes,1711
@@ -18,9 +20,9 @@ metrics.umpyre_stats.mean_lines_per_function,16.616756756756757
 metrics.umpyre_stats.files_analyzed,602
 metrics.umpyre_stats.pypi_version,0.1.45
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-04T20:15:00Z
+metrics.workflow_status.last_success_timestamp,2026-12-04T20:15:19Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/xdol/actions/runs/47416460631
+metrics.workflow_status.run_url,https://github.com/i2mint/xdol/actions/runs/47416469014
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,0.0
 metrics.wily.maintainability_index,0.0
@@ -36,4 +38,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,4.001036882400513
+collection_duration_seconds,3.632934808731079
