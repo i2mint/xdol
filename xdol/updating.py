@@ -154,8 +154,9 @@ class UpdateDecider(Protocol):
             key: The key being considered
             target_info: Comparison info for target, ``missing`` if key not in target
             source_info: Comparison info for source, ``missing`` if key not in source
-            (``missing`` is :data:`MISSING` if ``update_with_policy(missing=MISSING)``,
-            the future default, and ``None`` for now otherwise; see i2mint/xdol#47)
+            (``missing`` is :data:`MISSING` by default, or whatever
+            ``update_with_policy(missing=...)`` was given, e.g. ``None``; see
+            i2mint/xdol#47)
 
         Returns:
             KeyDecision indicating what to do with this key
@@ -416,8 +417,8 @@ def update_with_policy(
             (key, decision) on each key that is looped over
         missing: What a *custom* decider gets as the info of a key absent from a
             mapping. The default is :data:`MISSING`, which can be told from a present
-            key whose info is ``None``; pass ``missing=None`` for the pre-0.2 behaviour
-            (i2mint/xdol#21, #47). The standard policies always use ``MISSING`` and,
+            key whose info is ``None``; pass ``missing=None`` for the behaviour before
+            i2mint/xdol#47 (#21). The standard policies always use ``MISSING`` and,
             when they look at presence only, read no value or info to decide (any key
             infos given are not called).
 
