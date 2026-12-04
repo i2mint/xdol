@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 2.871525526046753,
-  "commit_message": "Merge 075fc0887c12dde094c4ad977d8688778072e012 into 2a8725a80cf4e62859fa9271971f9860efdf26f7",
-  "commit_sha": "9f29dc007ae8cf44e3243fb848373d73fd57e478",
+  "collection_duration_seconds": 3.6088287830352783,
+  "commit_message": "update_with_policy: custom deciders get MISSING by default (contract step of #21)\n\nCloses #47",
+  "commit_sha": "075fc0887c12dde094c4ad977d8688778072e012",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15138,
-      "comment_lines_ratio": 0.05559738356612152,
-      "docs_lines": 40006,
-      "empty_lines": 35323,
-      "empty_lines_ratio": 0.12973090102431697,
-      "files_analyzed": 602,
-      "function_lines": 122963,
-      "function_lines_ratio": 0.4516066240877923,
-      "mean_lines_per_function": 16.616621621621622,
-      "num_classes": 1711,
-      "num_functions": 7400,
+      "comment_lines": 15107,
+      "comment_lines_ratio": 0.05585070002846696,
+      "docs_lines": 40020,
+      "empty_lines": 35035,
+      "empty_lines_ratio": 0.1295246756799722,
+      "files_analyzed": 592,
+      "function_lines": 121704,
+      "function_lines_ratio": 0.4499406630214168,
+      "mean_lines_per_function": 16.642144126897307,
+      "num_classes": 1699,
+      "num_functions": 7313,
       "pypi_version": "0.1.45",
-      "total_lines": 272279
+      "total_lines": 270489
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-04T20:14:09.249938Z",
+  "timestamp": "2026-12-04T20:14:11.594777Z",
   "workflow_status": {}
 }
