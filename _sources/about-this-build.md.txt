@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-23 11:04 UTC** from commit <a href="https://github.com/i2mint/xdol/commit/e8a01c855dce740f65cedd13c4339d9283eb9c56"><code>e8a01c8</code></a> on branch <code>master</code>, for **xdol 0.1.44** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-04 20:16 UTC** from commit <a href="https://github.com/i2mint/xdol/commit/5a989def825482354fe346c19e86b5d214951183"><code>5a989de</code></a> on branch <code>master</code>, for **xdol 0.1.45** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.45) is behind the latest release on PyPI (0.1.46): `pip install xdol` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/xdol/commit/e8a01c855dce740f65cedd13c4339d9283eb9c56"><code>e8a01c855dce740f65cedd13c4339d9283eb9c56</code></a> |
+| Commit | <a href="https://github.com/i2mint/xdol/commit/5a989def825482354fe346c19e86b5d214951183"><code>5a989def825482354fe346c19e86b5d214951183</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,15 +28,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/xdol</code> |
-| Run | <a href="https://github.com/i2mint/xdol/actions/runs/45161550923">45161550923</a> |
+| Run | <a href="https://github.com/i2mint/xdol/actions/runs/47416738170">47416738170</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>e8a01c855dce740f65cedd13c4339d9283eb9c56</code> (in the history of the built commit) |
+| Event commit | <code>5a989def825482354fe346c19e86b5d214951183</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.25 |
+| epythet | 0.2.26 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +55,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/xdol/0.1.44/">0.1.44</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/xdol/0.1.46/">0.1.46</a>, newer than the documented version (0.1.45).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/xdol && cd xdol
-git checkout e8a01c855dce740f65cedd13c4339d9283eb9c56
-pip install "epythet==0.2.25"
+git checkout 5a989def825482354fe346c19e86b5d214951183
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

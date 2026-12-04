@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T11:04:11Z",
+  "built_at": "2026-12-04T20:16:51Z",
   "package": {
     "name": "xdol",
-    "version": "0.1.44",
+    "version": "0.1.45",
     "display_name": "xdol",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "e8a01c855dce740f65cedd13c4339d9283eb9c56",
-    "short_commit": "e8a01c8",
+    "commit": "5a989def825482354fe346c19e86b5d214951183",
+    "short_commit": "5a989de",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/xdol",
-    "commit_url": "https://github.com/i2mint/xdol/commit/e8a01c855dce740f65cedd13c4339d9283eb9c56",
+    "commit_url": "https://github.com/i2mint/xdol/commit/5a989def825482354fe346c19e86b5d214951183",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/xdol",
-    "sha": "e8a01c855dce740f65cedd13c4339d9283eb9c56",
+    "sha": "5a989def825482354fe346c19e86b5d214951183",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45161550923",
-    "run_url": "https://github.com/i2mint/xdol/actions/runs/45161550923",
+    "run_id": "47416738170",
+    "run_url": "https://github.com/i2mint/xdol/actions/runs/47416738170",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.44",
-    "relation": "same",
+    "latest": "0.1.46",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/xdol && cd xdol\ngit checkout e8a01c855dce740f65cedd13c4339d9283eb9c56\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/xdol && cd xdol\ngit checkout 5a989def825482354fe346c19e86b5d214951183\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.45) is behind the latest release on PyPI (0.1.46): `pip install xdol` gives newer code than these docs describe."
+    ]
   }
 }

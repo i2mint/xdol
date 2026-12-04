@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a0a5382"></script>
+    <script src="../../_static/documentation_options.js?v=ce72d79b"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.44" />
+  <meta name="docsearch:version" content="0.1.45" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -871,8 +871,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            key: The key being considered</span>
 <span class="sd">            target_info: Comparison info for target, ``missing`` if key not in target</span>
 <span class="sd">            source_info: Comparison info for source, ``missing`` if key not in source</span>
-<span class="sd">            (``missing`` is :data:`MISSING` if ``update_with_policy(missing=MISSING)``,</span>
-<span class="sd">            the future default, and ``None`` for now otherwise; see i2mint/xdol#47)</span>
+<span class="sd">            (``missing`` is :data:`MISSING` by default, or whatever</span>
+<span class="sd">            ``update_with_policy(missing=...)`` was given, e.g. ``None``; see</span>
+<span class="sd">            i2mint/xdol#47)</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            KeyDecision indicating what to do with this key</span>
@@ -1069,26 +1070,6 @@ window.runMermaid = runMermaid;</script>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown policy: </span><span class="si">{</span><span class="n">policy</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">_MissingNotGiven</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Default of ``update_with_policy(missing=)``: ``None``, with a FutureWarning</span>
-<span class="sd">    for custom deciders (i2mint/xdol#47)."""</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">"&lt;None, with a FutureWarning&gt;"</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># stays the one sentinel through pickle and deepcopy</span>
-        <span class="k">return</span> <span class="s2">"_MISSING_NOT_GIVEN"</span>
-
-
-<span class="n">_MISSING_NOT_GIVEN</span> <span class="o">=</span> <span class="n">_MissingNotGiven</span><span class="p">()</span>
-<span class="n">_LEGACY_MISSING_WARNING</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"A custom decider given to update_with_policy gets None as the info of an absent "</span>
-    <span class="s2">"key, which it cannot tell from a present key whose info is None. A future xdol "</span>
-    <span class="s2">"will give it MISSING instead. Pass missing=MISSING (recommended) or missing=None "</span>
-    <span class="s2">"to choose now and silence this warning (i2mint/xdol#47)."</span>
-<span class="p">)</span>
-
-
 <div class="viewcode-block" id="union_iter">
 <a class="viewcode-back" href="../../_autosummary/xdol.updating.html#xdol.updating.union_iter">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">union_iter</span><span class="p">(</span><span class="o">*</span><span class="n">iterables</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
@@ -1151,7 +1132,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">source_key_info</span><span class="p">:</span> <span class="n">KeyInfoExtractor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">keys_to_consider</span><span class="p">:</span> <span class="n">KeysToConsider</span> <span class="o">=</span> <span class="n">_just_source_keys</span><span class="p">,</span>
     <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">K</span><span class="p">,</span> <span class="n">KeyDecision</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">missing</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">_MISSING_NOT_GIVEN</span><span class="p">,</span>
+    <span class="n">missing</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">MISSING</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Update a target mapping with values from a source mapping using a customizable policy.</span>
@@ -1170,12 +1151,11 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">        verbose: If True, will print debug information, if callable, call with</span>
 <span class="sd">            (key, decision) on each key that is looped over</span>
 <span class="sd">        missing: What a *custom* decider gets as the info of a key absent from a</span>
-<span class="sd">            mapping. ``None`` (the default, for now, with a ``FutureWarning``) can't be</span>
-<span class="sd">            told from a present key whose info is ``None``; pass :data:`MISSING` to</span>
-<span class="sd">            tell them apart, as a future version will by default (i2mint/xdol#21,</span>
-<span class="sd">            #47). The standard policies always use ``MISSING`` and, when they look at</span>
-<span class="sd">            presence only, read no value or info to decide (any key infos given are</span>
-<span class="sd">            not called).</span>
+<span class="sd">            mapping. The default is :data:`MISSING`, which can be told from a present</span>
+<span class="sd">            key whose info is ``None``; pass ``missing=None`` for the behaviour before</span>
+<span class="sd">            i2mint/xdol#47 (#21). The standard policies always use ``MISSING`` and,</span>
+<span class="sd">            when they look at presence only, read no value or info to decide (any key</span>
+<span class="sd">            infos given are not called).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Dictionary with statistics about the update operation</span>
@@ -1211,9 +1191,6 @@ window.runMermaid = runMermaid;</script>
             <span class="n">target_key_info</span> <span class="o">=</span> <span class="n">source_key_info</span> <span class="o">=</span> <span class="n">_present</span>
     <span class="k">elif</span> <span class="nb">callable</span><span class="p">(</span><span class="n">policy</span><span class="p">):</span>
         <span class="n">decider</span> <span class="o">=</span> <span class="n">policy</span>
-        <span class="k">if</span> <span class="n">missing</span> <span class="ow">is</span> <span class="n">_MISSING_NOT_GIVEN</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">_LEGACY_MISSING_WARNING</span><span class="p">,</span> <span class="ne">FutureWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-            <span class="n">missing</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown policy: </span><span class="si">{</span><span class="n">policy</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 

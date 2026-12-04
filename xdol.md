@@ -1,4 +1,4 @@
-> built 2026-11-23 11:04 UTC from e8a01c8 (master) · xdol 0.1.44. Details: build_info.json
+> built 2026-12-04 20:16 UTC from 5a989de (master) · xdol 0.1.45. Details: build_info.json
 
 # index.html.md
 
@@ -2345,7 +2345,7 @@ Update target with source values only if source has a newer timestamp.
 * **Returns:**
   Dictionary with statistics about the update operation
 
-### xdol.updating.update_with_policy(target, source, \*, policy=DefaultPolicy.UPDATE_IF_DIFFERENT, target_key_info=None, source_key_info=None, keys_to_consider=<function \_just_source_keys>, verbose=False, missing=<None, with a FutureWarning>)
+### xdol.updating.update_with_policy(target, source, \*, policy=DefaultPolicy.UPDATE_IF_DIFFERENT, target_key_info=None, source_key_info=None, keys_to_consider=<function \_just_source_keys>, verbose=False, missing=MISSING)
 
 Update a target mapping with values from a source mapping using a customizable policy.
 
@@ -2363,12 +2363,11 @@ Each key is tested once with `in` on each mapping; where that is a request
   * **verbose** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool) | [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[`K`, [`KeyDecision`](_autosummary/xdol.updating.html.md#xdol.updating.KeyDecision)], [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – If True, will print debug information, if callable, call with
     (key, decision) on each key that is looped over
   * **missing** ([`Any`](https://docs.python.org/3/library/typing.html#typing.Any)) – What a *custom* decider gets as the info of a key absent from a
-    mapping. `None` (the default, for now, with a `FutureWarning`) can’t be
-    told from a present key whose info is `None`; pass [`MISSING`](_autosummary/xdol.updating.html.md#xdol.updating.MISSING) to
-    tell them apart, as a future version will by default (i2mint/xdol#21,
-    #47). The standard policies always use `MISSING` and, when they look at
-    presence only, read no value or info to decide (any key infos given are
-    not called).
+    mapping. The default is [`MISSING`](_autosummary/xdol.updating.html.md#xdol.updating.MISSING), which can be told from a present
+    key whose info is `None`; pass `missing=None` for the behaviour before
+    i2mint/xdol#47 (#21). The standard policies always use `MISSING` and,
+    when they look at presence only, read no value or info to decide (any key
+    infos given are not called).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`int`](https://docs.python.org/3/builtins/functions.html#int)]
 * **Returns:**
@@ -2652,16 +2651,18 @@ A value that fails to decode raises [`CodecDecodeError`](_autosummary/xdol.x_cod
 
 # About this build
 
-This documentation was built on **2026-11-23 11:04 UTC** from commit <a href="https://github.com/i2mint/xdol/commit/e8a01c855dce740f65cedd13c4339d9283eb9c56"><code>e8a01c8</code></a> on branch <code>master</code>, for **xdol 0.1.44** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-04 20:16 UTC** from commit <a href="https://github.com/i2mint/xdol/commit/5a989def825482354fe346c19e86b5d214951183"><code>5a989de</code></a> on branch <code>master</code>, for **xdol 0.1.45** (from <code>pyproject.toml</code>).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.45) is behind the latest release on PyPI (0.1.46): `pip install xdol` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                    |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/xdol/commit/e8a01c855dce740f65cedd13c4339d9283eb9c56"><code>e8a01c855dce740f65cedd13c4339d9283eb9c56</code></a> |
+| Commit              | <a href="https://github.com/i2mint/xdol/commit/5a989def825482354fe346c19e86b5d214951183"><code>5a989def825482354fe346c19e86b5d214951183</code></a> |
 | Branch              | <code>master</code>                                                                                                                                |
 | Tags at this commit | none                                                                                                                                               |
 | Working tree        | clean                                                                                                                                              |
@@ -2672,15 +2673,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/xdol</code>                                                                   |
-| Run          | <a href="https://github.com/i2mint/xdol/actions/runs/45161550923">45161550923</a>          |
+| Run          | <a href="https://github.com/i2mint/xdol/actions/runs/47416738170">47416738170</a>          |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>e8a01c855dce740f65cedd13c4339d9283eb9c56</code> (in the history of the built commit) |
+| Event commit | <code>5a989def825482354fe346c19e86b5d214951183</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -2699,14 +2700,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/xdol/0.1.44/">0.1.44</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/xdol/0.1.46/">0.1.46</a>, newer than the documented version (0.1.45).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/xdol && cd xdol
-git checkout e8a01c855dce740f65cedd13c4339d9283eb9c56
-pip install "epythet==0.2.25"
+git checkout 5a989def825482354fe346c19e86b5d214951183
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
