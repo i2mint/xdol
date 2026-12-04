@@ -914,31 +914,21 @@ def test_missing_sentinel_for_custom_deciders():
     )
     assert seen == {"a": (None, None), "b": (MISSING, 1)}
     seen.clear()
-    with pytest.warns(FutureWarning, match="missing=MISSING"):
-        update_with_policy({"a": 1}, {"b": 1}, policy=decider)  # legacy: None
+    update_with_policy({"a": 1}, {"b": 1}, policy=decider)  # the default is MISSING
+    assert seen == {"b": (MISSING, 1)}
+    seen.clear()
+    update_with_policy({"a": 1}, {"b": 1}, policy=decider, missing=None)  # legacy
     assert seen == {"b": (None, 1)}
 
 
-def test_custom_decider_warns_only_when_missing_is_not_chosen():
+def test_custom_decider_never_warns():
     import warnings
-    from xdol import MISSING
 
     skip = lambda k, t, s: KeyDecision.SKIP
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        for missing in (MISSING, None):
-            update_with_policy({}, {"a": 1}, policy=skip, missing=missing)
-        update_with_policy({}, {"a": 1})  # standard policies never warn
-    with pytest.warns(FutureWarning) as record:
         update_with_policy({}, {"a": 1}, policy=skip)
-    assert record[0].filename == __file__  # points at the caller
-
-
-def test_missing_not_given_survives_pickle():
-    import pickle
-    from xdol.updating import _MISSING_NOT_GIVEN
-
-    assert pickle.loads(pickle.dumps(_MISSING_NOT_GIVEN)) is _MISSING_NOT_GIVEN
+        update_with_policy({}, {"a": 1}, policy=skip, missing=None)
 
 
 def test_reconcile_gives_custom_deciders_missing():
