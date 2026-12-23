@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.3492701053619385,
-  "commit_message": "A memoryview is compared as bytes\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "c6011ef50d192fdc2fd3d419c0b770992e334ffd",
+  "collection_duration_seconds": 1.4619922637939453,
+  "commit_message": "Merge c6011ef50d192fdc2fd3d419c0b770992e334ffd into 213046ca31fd551538c74ba94a2d7bc1077a1432",
+  "commit_sha": "ecd757db9e590917f7cdab51d00d337e74532e19",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,25 +11,25 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 159,
-      "comment_lines_ratio": 0.034565217391304345,
-      "docs_lines": 1018,
-      "empty_lines": 823,
-      "empty_lines_ratio": 0.17891304347826087,
+      "comment_lines": 162,
+      "comment_lines_ratio": 0.0351486222607941,
+      "docs_lines": 1020,
+      "empty_lines": 824,
+      "empty_lines_ratio": 0.17878064656107615,
       "files_analyzed": 13,
-      "function_lines": 3262,
-      "function_lines_ratio": 0.7091304347826087,
-      "mean_lines_per_function": 13.153225806451612,
+      "function_lines": 3271,
+      "function_lines_ratio": 0.7096984161423302,
+      "mean_lines_per_function": 13.189516129032258,
       "num_classes": 41,
       "num_functions": 248,
-      "pypi_version": "0.1.46",
-      "total_lines": 4600
+      "pypi_version": "0.1.47",
+      "total_lines": 4609
     },
     "wily": {
-      "cyclomatic_avg": 2.8806201550387596,
-      "files_analyzed": 28,
-      "maintainability_index": 52.03825226000488,
-      "total_loc": 9126
+      "cyclomatic_avg": 2.8815384615384616,
+      "files_analyzed": 29,
+      "maintainability_index": 52.293325195578,
+      "total_loc": 9182
     },
     "workflow_status": {
       "last_run_status": "success",
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:06:57.116152Z",
+  "timestamp": "2026-12-23T16:07:01.942285Z",
   "workflow_status": {}
 }

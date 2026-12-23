@@ -1,36 +1,34 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:06:57.116152Z
-commit_sha,c6011ef50d192fdc2fd3d419c0b770992e334ffd
-commit_message,"A memoryview is compared as bytes
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timestamp,2026-12-23T16:07:01.942285Z
+commit_sha,ecd757db9e590917f7cdab51d00d337e74532e19
+commit_message,Merge c6011ef50d192fdc2fd3d419c0b770992e334ffd into 213046ca31fd551538c74ba94a2d7bc1077a1432
 python_version,3.10
 metrics.umpyre_stats.num_functions,248
 metrics.umpyre_stats.num_classes,41
-metrics.umpyre_stats.total_lines,4600
-metrics.umpyre_stats.empty_lines,823
-metrics.umpyre_stats.comment_lines,159
-metrics.umpyre_stats.docs_lines,1018
-metrics.umpyre_stats.function_lines,3262
-metrics.umpyre_stats.empty_lines_ratio,0.17891304347826087
-metrics.umpyre_stats.comment_lines_ratio,0.034565217391304345
-metrics.umpyre_stats.function_lines_ratio,0.7091304347826087
-metrics.umpyre_stats.mean_lines_per_function,13.153225806451612
+metrics.umpyre_stats.total_lines,4609
+metrics.umpyre_stats.empty_lines,824
+metrics.umpyre_stats.comment_lines,162
+metrics.umpyre_stats.docs_lines,1020
+metrics.umpyre_stats.function_lines,3271
+metrics.umpyre_stats.empty_lines_ratio,0.17878064656107615
+metrics.umpyre_stats.comment_lines_ratio,0.0351486222607941
+metrics.umpyre_stats.function_lines_ratio,0.7096984161423302
+metrics.umpyre_stats.mean_lines_per_function,13.189516129032258
 metrics.umpyre_stats.files_analyzed,13
-metrics.umpyre_stats.pypi_version,0.1.46
+metrics.umpyre_stats.pypi_version,0.1.47
 metrics.workflow_status.last_run_status,success
 metrics.workflow_status.last_success_timestamp,2026-12-23T16:02:32Z
 metrics.workflow_status.recent_failure_count,0
 metrics.workflow_status.run_url,https://github.com/i2mint/xdol/actions/runs/51375986532
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.8806201550387596
-metrics.wily.maintainability_index,52.03825226000488
-metrics.wily.total_loc,9126
-metrics.wily.files_analyzed,28
+metrics.wily.cyclomatic_avg,2.8815384615384616
+metrics.wily.maintainability_index,52.293325195578
+metrics.wily.total_loc,9182
+metrics.wily.files_analyzed,29
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.3492701053619385
+collection_duration_seconds,1.4619922637939453
