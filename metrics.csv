@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:02:48.485320Z
+timestamp,2026-12-23T16:02:57.845176Z
 commit_sha,9a2b3fb9be72bd3b4e15bf30670cc377b508afc3
 commit_message,"Compare missing values, subclasses of arrays and ranges
 
@@ -34,4 +34,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.43445920944213867
+collection_duration_seconds,0.7476706504821777
