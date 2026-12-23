@@ -1,8 +1,10 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:07:15.363809Z
-commit_sha,ecd757db9e590917f7cdab51d00d337e74532e19
-commit_message,Merge c6011ef50d192fdc2fd3d419c0b770992e334ffd into 213046ca31fd551538c74ba94a2d7bc1077a1432
+timestamp,2026-12-23T16:12:20.983004Z
+commit_sha,070a1d8a5d58c933284b9edd450a290d56b34acb
+commit_message,"Failures that are not misses, arrays of other shapes, odd files and folder names (#69)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,248
 metrics.umpyre_stats.num_classes,41
@@ -18,9 +20,9 @@ metrics.umpyre_stats.mean_lines_per_function,13.189516129032258
 metrics.umpyre_stats.files_analyzed,13
 metrics.umpyre_stats.pypi_version,0.1.47
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T16:02:32Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:07:22Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/xdol/actions/runs/51375986532
+metrics.workflow_status.run_url,https://github.com/i2mint/xdol/actions/runs/51377064892
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,2.8815384615384616
 metrics.wily.maintainability_index,52.293325195578
@@ -31,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.134925127029419
+collection_duration_seconds,1.6260619163513184
