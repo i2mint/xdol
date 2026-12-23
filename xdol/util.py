@@ -6,6 +6,11 @@ import inspect
 from dol import atomic_write  # noqa: F401  (re-exported: lives in dol since 0.3.98)
 
 
+def _source_path(path: str) -> str:
+    """``path``, without the ``c`` of ``.pyc``."""
+    return path[:-1] if path.endswith(".pyc") else path
+
+
 # Pattern: meshed
 def resolve_module_filepath(
     module_spec, assert_output_is_existing_filepath=True
@@ -15,8 +20,7 @@ def resolve_module_filepath(
         module_spec = inspect.getsourcefile(module_spec)
     elif not isinstance(module_spec, str):
         module_spec = inspect.getfile(module_spec)
-    if module_spec.endswith("c"):
-        module_spec = module_spec[:-1]  # remove the 'c' of '.pyc'
+    module_spec = _source_path(module_spec)
     if os.path.isdir(module_spec):
         module_dir = module_spec
         module_spec = os.path.join(module_dir, "__init__.py")
@@ -38,8 +42,7 @@ def resolve_to_folder(obj, assert_output_is_existing_folder=True):
         obj = inspect.getfile(obj)
 
     if not os.path.isdir(obj):
-        if obj.endswith("c"):
-            obj = obj[:-1]  # remove the 'c' of '.pyc'
+        obj = _source_path(obj)
         if obj.endswith("__init__.py"):
             obj = os.path.dirname(obj)
     if assert_output_is_existing_folder:

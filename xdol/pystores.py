@@ -14,8 +14,13 @@ class PyFilesBytes(FileBytesReader):
     """Mapping interface to .py files' bytes"""
 
 
-# Note: One could use a more robust bytes decoder (like tec.util.decode_or_default)
-bytes_decoder = lambda x: x.decode()
+def bytes_decoder(contents: bytes) -> str:
+    """The text of ``contents``, or an empty string if it is not UTF-8."""
+    try:
+        return contents.decode()
+    except UnicodeDecodeError:
+        return ""
+
 
 py_files_wrap = Pipe(
     wrap_kvs(value_decoder=bytes_decoder),

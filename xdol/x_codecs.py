@@ -251,7 +251,9 @@ class PairedStore(MutableMapping):
         try:
             raw_meta = self.store[key + self.meta_suffix]
             asset = self.store[key + self.asset_suffix]
-        except KeyError:
+        except KeyError as error:
+            if type(error) is not KeyError and key in self:
+                raise  # a failure shaped like a KeyError (e.g. an archived object)
             raise KeyError(key) from None
         envelope = _safe_decode(self.meta_codec)(raw_meta)
         if not _is_envelope(envelope):

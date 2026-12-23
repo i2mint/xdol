@@ -42,6 +42,7 @@ from typing import (
     Set,
 )
 from collections.abc import (
+    Sequence,
     Mapping,
     MutableMapping,
     Iterable,
@@ -259,17 +260,39 @@ def _get_key_decisions(
         yield key, decision, (source_info if source_in else MISSING), target_in
 
 
+def _is_array(x) -> bool:
+    # a memoryview has a shape too, but compares with bytes as a whole
+    return isinstance(getattr(x, "shape", None), tuple) and type(x) is not memoryview
+
+
+def _shape(x) -> tuple:
+    """The shape of an array, of nested lists as numpy would see them, or ``()``."""
+    if _is_array(x):
+        return tuple(x.shape)
+    if isinstance(x, Sequence) and not isinstance(x, (str, bytes)):
+        return (len(x), *(_shape(x[0]) if x else ()))
+    return ()
+
+
 def _differ(a, b) -> bool:
     """Whether ``a != b``; ``True`` ("different") when they cannot be compared.
 
-    An elementwise result (an array) counts as different if any element differs.
+    An elementwise result (of arrays, dataframes) counts as different if any element
+    differs, a NaN or a pandas NA differing from everything. Arrays of different
+    shapes are different, also where ``!=`` broadcasts.
     """
     try:
+        if (_is_array(a) or _is_array(b)) and _shape(a) != _shape(b):
+            return True
         result = a != b
         try:
             return bool(result)
         except (TypeError, ValueError):  # e.g. an array has no single truth value
-            return bool(result.any())
+            if hasattr(result, "fillna"):  # pandas' any() skips the missing values
+                result = result.fillna(True)
+            result = result.any()
+            # of a dataframe, that is a series: one value per column
+            return bool(result.any() if getattr(result, "shape", ()) else result)
     except Exception:
         return True
 
