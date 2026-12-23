@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.6260619163513184,
+  "collection_duration_seconds": 1.175499439239502,
   "commit_message": "Failures that are not misses, arrays of other shapes, odd files and folder names (#69)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "070a1d8a5d58c933284b9edd450a290d56b34acb",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:12:20.983004Z",
+  "timestamp": "2026-12-23T16:12:23.734873Z",
   "workflow_status": {}
 }
