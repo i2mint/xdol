@@ -191,6 +191,9 @@ class Registry(MutableMapping, Generic[V]):
         self._lazy: dict[str, Callable[[], V]] = {}
         self._tags: dict[str, frozenset[str]] = {}
         self._subscribers: set[Callable[[str, V], None]] = set()
+        # The canonical keys in order of registration (a dict, used as an ordered set):
+        # neither _values nor _lazy has it, since a lazy entry moves when it is built.
+        self._order: dict[str, None] = {}
 
     # -- core MutableMapping interface ---------------------------------------
 
@@ -222,6 +225,7 @@ class Registry(MutableMapping, Generic[V]):
             return
         canonical = self._aliases.get(key, key)
         self._values[canonical] = value
+        self._order[canonical] = None
         self._lazy.pop(canonical, None)
         self._notify(canonical, value)
 
@@ -231,6 +235,7 @@ class Registry(MutableMapping, Generic[V]):
         had_value = canonical in self._values or canonical in self._lazy
         self._values.pop(canonical, None)
         self._lazy.pop(canonical, None)
+        self._order.pop(canonical, None)
         self._tags.pop(canonical, None)
         # Drop any aliases pointing at the deleted canonical key.
         for alias, target in list(self._aliases.items()):
@@ -240,11 +245,13 @@ class Registry(MutableMapping, Generic[V]):
             raise RegistryMissing(f"{key!r} is not registered in {self!r}")
 
     def __iter__(self) -> Iterator[str]:
-        """Iterate over registered names."""
+        """Iterate over registered names, in order of registration.
+
+        As in a ``dict``, replacing an entry (or building a lazy one) keeps its place.
+        """
         # Iterate over canonical keys only; aliases are visible via __contains__/__getitem__.
-        seen = set(self._values)
-        seen.update(self._lazy)
-        return iter(seen)
+        # Over a copy: an entry may be registered or built while iterating.
+        return iter(tuple(self._order))
 
     def __len__(self) -> int:
         """Number of registered names."""
@@ -277,6 +284,7 @@ class Registry(MutableMapping, Generic[V]):
                 return self[key]
             # on_conflict == "replace" falls through
         self._values[key] = value
+        self._order[key] = None
         self._lazy.pop(key, None)
         if tags:
             self._tags[key] = frozenset(tags)
@@ -308,6 +316,7 @@ class Registry(MutableMapping, Generic[V]):
             if self._on_conflict == "keep":
                 return
         self._lazy[key] = loader
+        self._order[key] = None
         self._values.pop(key, None)
         if tags:
             self._tags[key] = frozenset(tags)
