@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 2.0005624294281006,
-  "commit_message": "Merge 9a2b3fb9be72bd3b4e15bf30670cc377b508afc3 into 213046ca31fd551538c74ba94a2d7bc1077a1432",
-  "commit_sha": "c608e62feccf7fb1383d0d72c813696dca935b9a",
+  "collection_duration_seconds": 0.43445920944213867,
+  "commit_message": "Compare missing values, subclasses of arrays and ranges\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "9a2b3fb9be72bd3b4e15bf30670cc377b508afc3",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,37 +11,37 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 161,
-      "comment_lines_ratio": 0.03493923611111111,
-      "docs_lines": 1020,
-      "empty_lines": 824,
-      "empty_lines_ratio": 0.17881944444444445,
+      "comment_lines": 158,
+      "comment_lines_ratio": 0.03435529462926723,
+      "docs_lines": 1018,
+      "empty_lines": 823,
+      "empty_lines_ratio": 0.17895194607523374,
       "files_analyzed": 13,
-      "function_lines": 3270,
-      "function_lines_ratio": 0.7096354166666666,
-      "mean_lines_per_function": 13.185483870967742,
+      "function_lines": 3261,
+      "function_lines_ratio": 0.7090671885192433,
+      "mean_lines_per_function": 13.149193548387096,
       "num_classes": 41,
       "num_functions": 248,
-      "pypi_version": "0.1.47",
-      "total_lines": 4608
+      "pypi_version": "0.1.46",
+      "total_lines": 4599
     },
     "wily": {
       "cyclomatic_avg": 0.0,
-      "error": "wily report failed: Usage: wily report [OPTIONS] FILE [METRICS]...\nTry 'wily report --help' for help.\n\nError: Invalid value for '-f' / '--format': 'json' is not one of 'CONSOLE', 'HTML'.\n",
+      "error": "wily not installed",
       "files_analyzed": 0,
       "maintainability_index": 0.0,
       "total_loc": 0
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-23T15:49:37Z",
+      "last_success_timestamp": "2026-12-23T16:02:32Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/xdol/actions/runs/51373403356",
+      "run_url": "https://github.com/i2mint/xdol/actions/runs/51375986532",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:02:24.346965Z",
+  "timestamp": "2026-12-23T16:02:48.485320Z",
   "workflow_status": {}
 }
