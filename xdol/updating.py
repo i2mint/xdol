@@ -259,17 +259,37 @@ def _get_key_decisions(
         yield key, decision, (source_info if source_in else MISSING), target_in
 
 
+def _is_array(x) -> bool:
+    return isinstance(getattr(x, "shape", None), tuple)
+
+
+def _shape(x) -> tuple:
+    """The shape of an array, of nested lists as numpy would see them, or ``()``."""
+    if _is_array(x):
+        return tuple(x.shape)
+    if isinstance(x, (list, tuple)):
+        return (len(x), *(_shape(x[0]) if x else ()))
+    return ()
+
+
 def _differ(a, b) -> bool:
     """Whether ``a != b``; ``True`` ("different") when they cannot be compared.
 
-    An elementwise result (an array) counts as different if any element differs.
+    An elementwise result (of arrays, dataframes) counts as different if any element
+    differs. Arrays of different shapes are different, also where ``!=`` broadcasts.
     """
     try:
+        if (_is_array(a) or _is_array(b)) and _shape(a) != _shape(b):
+            return True
         result = a != b
-        try:
-            return bool(result)
-        except (TypeError, ValueError):  # e.g. an array has no single truth value
-            return bool(result.any())
+        while True:
+            try:
+                return bool(result)
+            except (TypeError, ValueError):  # e.g. an array has no single truth value
+                reduced = result.any()  # of a dataframe: a series, one per column
+                if type(reduced) is type(result):
+                    return True
+                result = reduced
     except Exception:
         return True
 
