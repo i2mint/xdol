@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 2.850496768951416,
-  "commit_message": "Iterate a Registry in the order of registration\n\nThe order came from a set of strings, so it changed from one Python process to the next, as did the order of `values()` and `search()`. As in a dict, replacing an entry keeps its place; so does building a lazy one.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "b93cb4e0cdd027280704523e6b5583fa64e24ec0",
+  "collection_duration_seconds": 3.173586368560791,
+  "commit_message": "Merge b93cb4e0cdd027280704523e6b5583fa64e24ec0 into 5b2a6991d14b898f5f592e8d0ed050252b971ed8",
+  "commit_sha": "2ded1e0463feb96b7eeb32f8f8676719b8fbaf05",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15267,
-      "comment_lines_ratio": 0.0561652251649051,
-      "docs_lines": 40285,
-      "empty_lines": 35182,
-      "empty_lines_ratio": 0.12942981278258278,
-      "files_analyzed": 594,
-      "function_lines": 122486,
-      "function_lines_ratio": 0.4506094039135761,
-      "mean_lines_per_function": 16.648905803996193,
-      "num_classes": 1703,
-      "num_functions": 7357,
+      "comment_lines": 15298,
+      "comment_lines_ratio": 0.05591108609605538,
+      "docs_lines": 40271,
+      "empty_lines": 35470,
+      "empty_lines_ratio": 0.12963565327670834,
+      "files_analyzed": 604,
+      "function_lines": 123745,
+      "function_lines_ratio": 0.4522628676269037,
+      "mean_lines_per_function": 16.62345513164965,
+      "num_classes": 1715,
+      "num_functions": 7444,
       "pypi_version": "0.1.46",
-      "total_lines": 271823
+      "total_lines": 273613
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -34,14 +34,14 @@
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-04T20:17:30Z",
+      "last_success_timestamp": "2026-12-23T15:35:37Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/xdol/actions/runs/47416996266",
+      "run_url": "https://github.com/i2mint/xdol/actions/runs/51370131025",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T15:35:09.858473Z",
+  "timestamp": "2026-12-23T15:36:40.669590Z",
   "workflow_status": {}
 }
