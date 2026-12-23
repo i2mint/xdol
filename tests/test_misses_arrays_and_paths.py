@@ -66,3 +66,23 @@ def test_a_folder_whose_name_ends_in_c_is_kept(tmp_path):
     init.write_text("")
     assert resolve_module_filepath(str(folder)) == str(init)
     assert resolve_to_folder(str(init) + "c") == str(folder)
+
+
+def test_a_missing_value_differs_from_a_value():
+    pd = pytest.importorskip("pandas")
+    old = pd.DataFrame({"a": pd.array([1, None], dtype="Int64"), "b": [1, 2]})
+    new = old.assign(a=pd.array([1, 7], dtype="Int64"))
+    assert _differ(old, new) and _differ(old["a"], new["a"])
+    assert not _differ(new, new.copy()) and not _differ(new["a"], new["a"].copy())
+
+
+def test_equal_arrays_of_a_subclass_and_ranges_are_equal():
+    np = pytest.importorskip("numpy")
+
+    class Sub(np.ndarray):
+        def any(self, *args, **kwargs):  # gives its own type, as lazy arrays do
+            return np.asarray(super().any(*args, **kwargs)).view(Sub)
+
+    zeros = np.zeros((2, 3)).view(Sub)
+    assert not _differ(zeros, zeros.copy()) and _differ(zeros, zeros + 1)
+    assert not _differ(np.arange(3), range(3))

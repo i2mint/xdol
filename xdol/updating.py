@@ -42,6 +42,7 @@ from typing import (
     Set,
 )
 from collections.abc import (
+    Sequence,
     Mapping,
     MutableMapping,
     Iterable,
@@ -267,7 +268,7 @@ def _shape(x) -> tuple:
     """The shape of an array, of nested lists as numpy would see them, or ``()``."""
     if _is_array(x):
         return tuple(x.shape)
-    if isinstance(x, (list, tuple)):
+    if isinstance(x, Sequence) and not isinstance(x, (str, bytes)):
         return (len(x), *(_shape(x[0]) if x else ()))
     return ()
 
@@ -276,20 +277,21 @@ def _differ(a, b) -> bool:
     """Whether ``a != b``; ``True`` ("different") when they cannot be compared.
 
     An elementwise result (of arrays, dataframes) counts as different if any element
-    differs. Arrays of different shapes are different, also where ``!=`` broadcasts.
+    differs, a missing value (NaN, NA) differing from everything. Arrays of different
+    shapes are different, also where ``!=`` broadcasts.
     """
     try:
         if (_is_array(a) or _is_array(b)) and _shape(a) != _shape(b):
             return True
         result = a != b
-        while True:
-            try:
-                return bool(result)
-            except (TypeError, ValueError):  # e.g. an array has no single truth value
-                reduced = result.any()  # of a dataframe: a series, one per column
-                if type(reduced) is type(result):
-                    return True
-                result = reduced
+        try:
+            return bool(result)
+        except (TypeError, ValueError):  # e.g. an array has no single truth value
+            if hasattr(result, "fillna"):  # pandas' any() skips the missing values
+                result = result.fillna(True)
+            result = result.any()
+            # of a dataframe, that is a series: one value per column
+            return bool(result.any() if getattr(result, "shape", ()) else result)
     except Exception:
         return True
 
