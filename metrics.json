@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 2.995281219482422,
-  "commit_message": "Failures that are not misses, arrays of other shapes, odd files and folder names\n\n- A paired store passes on an error that only looks like a missing key (an archived object, say), when the entry is there. The memoizer took it for a miss and paid for the call again.\n- `update_with_policy` and the functions on it: arrays of different shapes are different, also where numpy would broadcast them; equal dataframes of several columns are equal.\n- `PyFilesReader` gives an empty string for a file that is not UTF-8, as documented.\n- `resolve_module_filepath` keeps the last letter of a package folder whose name ends in c.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "ef410e971dd7b9bd5f59a835df673b12768e4e42",
+  "collection_duration_seconds": 3.431959867477417,
+  "commit_message": "Merge ef410e971dd7b9bd5f59a835df673b12768e4e42 into 5b2a6991d14b898f5f592e8d0ed050252b971ed8",
+  "commit_sha": "3489d33ac3810872f03d2e7db530db94c9c4faf3",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15263,
-      "comment_lines_ratio": 0.056144519812250784,
-      "docs_lines": 40294,
-      "empty_lines": 35189,
-      "empty_lines_ratio": 0.12944175507261305,
-      "files_analyzed": 594,
-      "function_lines": 122503,
-      "function_lines_ratio": 0.45062386886982625,
-      "mean_lines_per_function": 16.642168183670698,
-      "num_classes": 1703,
-      "num_functions": 7361,
+      "comment_lines": 15295,
+      "comment_lines_ratio": 0.05589195075515342,
+      "docs_lines": 40290,
+      "empty_lines": 35479,
+      "empty_lines_ratio": 0.12964959273240198,
+      "files_analyzed": 604,
+      "function_lines": 123772,
+      "function_lines_ratio": 0.4522954252283001,
+      "mean_lines_per_function": 16.618152524167563,
+      "num_classes": 1715,
+      "num_functions": 7448,
       "pypi_version": "0.1.46",
-      "total_lines": 271852
+      "total_lines": 273653
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T15:47:34.012240Z",
+  "timestamp": "2026-12-23T15:47:35.729159Z",
   "workflow_status": {}
 }
