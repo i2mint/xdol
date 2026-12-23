@@ -1,17 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-23 15:48 UTC** from commit ea06a29 on branch master, for **xdol 0.1.46** (from pyproject.toml).
+This documentation was built on **2026-12-23 16:12 UTC** from commit 070a1d8 on branch master, for **xdol 0.1.47** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.46) is behind the latest release on PyPI (0.1.47): `pip install xdol` gives newer code than these docs describe.
+- The documented version (0.1.47) is behind the latest release on PyPI (0.1.48): `pip install xdol` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | ea06a29d0cdf6f69b18c4cea568401e83f39c86b |
+| Commit              | 070a1d8a5d58c933284b9edd450a290d56b34acb |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,9 +22,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/xdol                                                                   |
-| Run          | 51372966462                                                                   |
+| Run          | 51378219961                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | ea06a29d0cdf6f69b18c4cea568401e83f39c86b (in the history of the built commit) |
+| Event commit | 070a1d8a5d58c933284b9edd450a290d56b34acb (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +49,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.47, newer than the documented version (0.1.46).
+Latest release: 0.1.48, newer than the documented version (0.1.47).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/xdol && cd xdol
-git checkout ea06a29d0cdf6f69b18c4cea568401e83f39c86b
+git checkout 070a1d8a5d58c933284b9edd450a290d56b34acb
 pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

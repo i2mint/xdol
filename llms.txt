@@ -18,7 +18,7 @@
 - [xdol.updating](_autosummary/xdol.updating.html.md): Controlled updates of one mapping from another, with customizable policies.
 - [xdol.util](_autosummary/xdol.util.html.md): Utility functions for xdol.
 - [xdol.x_codecs](_autosummary/xdol.x_codecs.html.md): Extra codecs: object &lt;-&gt; bytes pairs, and stores that apply them.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:48 UTC from commit ea06a29 on branch master, for xdol ...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:12 UTC from commit 070a1d8 on branch master, for xdol ...
 
 ## Optional
 

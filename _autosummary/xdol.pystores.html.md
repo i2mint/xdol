@@ -4,8 +4,8 @@ Stores for python objects
 
 ### Functions
 
-| `bytes_decoder`(x)   |    |
-|----------------------|----|
+| [`bytes_decoder`](#xdol.pystores.bytes_decoder)(contents)   | The text of `contents`, or an empty string if it is not UTF-8.   |
+|----------------------------------------------------------------------------|------------------------------------------------------------------|
 
 ### Classes
 
@@ -160,3 +160,10 @@ Values are the string contents of the setup.cfg files.
 #### validate_key(k, \*args, \_\_name='validate_key', \*\*kwargs)
 
 `validate_key` on the inner key – see `mk_relative_path_store`.
+
+### xdol.pystores.bytes_decoder(contents)
+
+The text of `contents`, or an empty string if it is not UTF-8.
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
