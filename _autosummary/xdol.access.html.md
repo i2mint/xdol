@@ -157,7 +157,7 @@ dropped, as from the file.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### record(key, op, nbytes=0, , served_from=None)
+#### record(key, op, nbytes=0, `*`, served_from=None)
 
 Record one `op` on `key` of `nbytes` bytes; raises `ValueError` on an unknown `op`, never on bad sizes.
 
@@ -226,7 +226,7 @@ False
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### xdol.access.track_access(store, , tracker=None, clock=None, tag=None)
+### xdol.access.track_access(store, `*`, tracker=None, clock=None, tag=None)
 
 Wrap `store` so reads, writes and deletes are recorded in `tracker`.
 

@@ -21,13 +21,13 @@ Stores for python objects
 
 alias of [`PyFilesReader`](#xdol.pystores.PyFilesReader)
 
-### *class* xdol.pystores.PkgReader(rootdir, subpath='', pattern_for_field=None, max_levels=None, , include_hidden=False, assert_rootdir_existence=False, allow_escape=False)
+### *class* xdol.pystores.PkgReader(rootdir, subpath='', pattern_for_field=None, max_levels=None, `*`, include_hidden=False, assert_rootdir_existence=False, allow_escape=False)
 
 Bases: `Store`
 
 Mapping from the sub-package directories of a package to [`PyFilesReader`](#xdol.pystores.PyFilesReader) of their contents.
 
-#### get(k) → D[k] if k in D, else d.  d defaults to None.
+#### get(`[d]`k) → D[k] if k in D, else d.  d defaults to None.
 
 #### is_valid_key(k, \*args, \_\_name='is_valid_key', \*\*kwargs)
 
@@ -43,7 +43,7 @@ Bases: `Store`
 
 Mapping interface to .py files’ bytes
 
-#### get(k) → D[k] if k in D, else d.  d defaults to None.
+#### get(`[d]`k) → D[k] if k in D, else d.  d defaults to None.
 
 #### is_valid_key(k, \*args, \_\_name='is_valid_key', \*\*kwargs)
 
@@ -91,7 +91,7 @@ But you can also specify an \_\_init_\_.py filepath or the directory containing 
 
 `validate_key` on the inner key – see `mk_relative_path_store`.
 
-### *class* xdol.pystores.PyprojectReader(src, , max_levels=None)
+### *class* xdol.pystores.PyprojectReader(src, `*`, max_levels=None)
 
 Bases: `Store`
 
@@ -116,7 +116,7 @@ Values are the string contents of the pyproject.toml files.
 ...     assert 'requests' in reader[key]
 ```
 
-#### get(k) → D[k] if k in D, else d.  d defaults to None.
+#### get(`[d]`k) → D[k] if k in D, else d.  d defaults to None.
 
 #### is_valid_key(k, \*args, \_\_name='is_valid_key', \*\*kwargs)
 
@@ -126,7 +126,7 @@ Values are the string contents of the pyproject.toml files.
 
 `validate_key` on the inner key – see `mk_relative_path_store`.
 
-### *class* xdol.pystores.SetupCfgReader(src, , max_levels=None)
+### *class* xdol.pystores.SetupCfgReader(src, `*`, max_levels=None)
 
 Bases: `Store`
 
@@ -151,7 +151,7 @@ Values are the string contents of the setup.cfg files.
 ...     assert 'requests' in reader[key]
 ```
 
-#### get(k) → D[k] if k in D, else d.  d defaults to None.
+#### get(`[d]`k) → D[k] if k in D, else d.  d defaults to None.
 
 #### is_valid_key(k, \*args, \_\_name='is_valid_key', \*\*kwargs)
 

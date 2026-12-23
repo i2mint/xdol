@@ -11,7 +11,7 @@ separate objects in the sequence.
 | [`extract_path_segments`](#xdol.paths.extract_path_segments)(path, \*[, sep, depth, ...])   | Extracts the first `depth` segments of a path, delimited by `sep`.   |
 |-------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
 
-### xdol.paths.extract_path_segments(path, , sep='/', depth=1, trailing_sep=True)
+### xdol.paths.extract_path_segments(path, `*`, sep='/', depth=1, trailing_sep=True)
 
 Extracts the first `depth` segments of a path, delimited by `sep`.
 

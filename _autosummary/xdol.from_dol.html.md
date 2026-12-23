@@ -71,7 +71,7 @@ True
 False
 ```
 
-### *class* xdol.from_dol.ExplicitKeyMap(, key_of_id=None, id_of_key=None)
+### *class* xdol.from_dol.ExplicitKeyMap(`*`, key_of_id=None, id_of_key=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -328,7 +328,7 @@ s = mk_store_from_path_format_store_cls(LocalJsonStore,
                                                keymap_kwargs=dict(process_info_dict={'session': int, 'bt': int}))
 ```
 
-### xdol.from_dol.redirect_getattr_to_getitem(cls=None, , keys_have_priority_over_attributes=False, \_\_module_\_=None, \_\_name_\_=None, \_\_qualname_\_=None, \_\_doc_\_=None, \_\_annotations_\_=None, \_\_defaults_\_=None, \_\_kwdefaults_\_=None)
+### xdol.from_dol.redirect_getattr_to_getitem(cls=None, `*`, keys_have_priority_over_attributes=False, \_\_module_\_=None, \_\_name_\_=None, \_\_qualname_\_=None, \_\_doc_\_=None, \_\_annotations_\_=None, \_\_defaults_\_=None, \_\_kwdefaults_\_=None)
 
 A mapping decorator that redirects attribute access to \_\_getitem_\_.
 
@@ -378,7 +378,7 @@ groupby, itertools.groupby, and dol.source.SequenceKvReader
 {3: {'stopwords': ['the'], 'words': ['fox', 'box']}, 2: {'words': ['is'], 'stopwords': ['in']}, 1: {'stopwords': ['a']}}
 ```
 
-### xdol.from_dol.to_zip_file(b, zip_filepath, filename=None, , compression=8, allow_overwrites=True, pwd=None, encoding='utf-8')
+### xdol.from_dol.to_zip_file(b, zip_filepath, filename=None, `*`, compression=8, allow_overwrites=True, pwd=None, encoding='utf-8')
 
 Zip input bytes and save to a single-file zip file.
 

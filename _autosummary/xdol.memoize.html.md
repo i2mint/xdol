@@ -124,7 +124,7 @@ Set to a truthy value to let `mode=None` calls record on a miss.
 
 Environment-variable spellings that count as “on”.
 
-### xdol.memoize.file_cache_store(rootdir, , codec='json')
+### xdol.memoize.file_cache_store(rootdir, `*`, codec='json')
 
 A persistent, atomic, codec-aware `MutableMapping` over a directory.
 

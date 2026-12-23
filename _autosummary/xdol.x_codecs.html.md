@@ -92,7 +92,7 @@ undecodable” apart from store, network or configuration failures.
 
 Text / JSON results, stored human-readably so a committed cache is reviewable.
 
-### *class* xdol.x_codecs.PairedStore(store, , meta_codec='json', meta_suffix='.json', asset_suffix='.bin')
+### *class* xdol.x_codecs.PairedStore(store, `*`, meta_codec='json', meta_suffix='.json', asset_suffix='.bin')
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -125,7 +125,7 @@ True
 * **Return type:**
   [`Codec`](#xdol.x_codecs.Codec)
 
-### xdol.x_codecs.json_codec(, indent=2, default=None)
+### xdol.x_codecs.json_codec(`*`, indent=2, default=None)
 
 A JSON [`Codec`](#xdol.x_codecs.Codec): keys sorted, non-ASCII kept, so stored files diff well.
 

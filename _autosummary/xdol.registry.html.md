@@ -135,7 +135,7 @@ Subscription — observe registrations as they happen:
 | [`RegistryError`](#xdol.registry.RegistryError)      | Base for registry errors.                                                                        |
 | [`RegistryMissing`](#xdol.registry.RegistryMissing)    | Raised by [`Registry.get()`](#xdol.registry.Registry.get) when a key is missing. |
 
-### *class* xdol.registry.Registry(, name='', on_conflict='error', strict_setitem=False)
+### *class* xdol.registry.Registry`V`(`*`, name='', on_conflict='error', strict_setitem=False)
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping), [`Generic`](https://docs.python.org/3/library/typing.html#typing.Generic)[`V`]
 
@@ -184,7 +184,7 @@ Return canonical keys whose tag set contains `tag`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-#### register(key, value, , tags=())
+#### register(key, value, `*`, tags=())
 
 Register `value` under `key`. Returns `value` so it can be used inline.
 
@@ -194,7 +194,7 @@ If `key` is an alias, it is resolved to its canonical key first, so the
 * **Return type:**
   `V`
 
-#### register_decorator(key, , tags=())
+#### register_decorator(key, `*`, tags=())
 
 Return a decorator that registers the decorated object under `key`.
 
@@ -209,7 +209,7 @@ Return a decorator that registers the decorated object under `key`.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[`V`], `V`]
 
-#### register_lazy(key, loader, , tags=())
+#### register_lazy(key, loader, `*`, tags=())
 
 Register a no-arg `loader` callable; value is built on first `__getitem__`.
 
@@ -219,7 +219,7 @@ Alias keys resolve to their canonical key, as in [`register()`](#xdol.registry.R
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### search(, tags=())
+#### search(`*`, tags=())
 
 Return values whose tag set contains ALL of `tags` (empty `tags` = all).
 

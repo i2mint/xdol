@@ -51,7 +51,7 @@ as size 0. Single-threaded: there is no locking.
 |------------------------------------------------------------------|------------------------------------------------------------------|
 | [`TieringError`](#xdol.tiering.TieringError)    | Base class of tiering errors.                                    |
 
-### *class* xdol.tiering.GdsfPolicy(, high_watermark=0.85, low_watermark=0.75, min_residency_s=604800, admit_after_reads=2, admit_window_s=2592000, cost_per_request=1.0, cost_per_byte=0.0, seed_half_life_s=2592000)
+### *class* xdol.tiering.GdsfPolicy(`*`, high_watermark=0.85, low_watermark=0.75, min_residency_s=604800, admit_after_reads=2, admit_window_s=2592000, cost_per_request=1.0, cost_per_byte=0.0, seed_half_life_s=2592000)
 
 Bases: `_ResidencyPolicy`
 
@@ -70,7 +70,7 @@ this process (a cron `sweep`) is ranked on its recency instead: `F` is
 `0.5 ** (age / seed_half_life_s)`, `age` being the time since its
 `last_access`, so among such keys of equal size the least recently used goes first (a key seeded this way and then accessed continues from `F + 1`).
 
-#### on_hot_access(key, stats, , admitted)
+#### on_hot_access(key, stats, `*`, admitted)
 
 Bump the key frequency (a first-seen key starts fresh) and record its size.
 
@@ -99,7 +99,7 @@ The hot write failed after the cold store accepted the record.
 
 The record is safe in cold; do not retry the cold write.
 
-### *class* xdol.tiering.LruPolicy(, high_watermark=0.85, low_watermark=0.75, min_residency_s=604800, admit_after_reads=2, admit_window_s=2592000)
+### *class* xdol.tiering.LruPolicy(`*`, high_watermark=0.85, low_watermark=0.75, min_residency_s=604800, admit_after_reads=2, admit_window_s=2592000)
 
 Bases: `_ResidencyPolicy`
 
@@ -114,14 +114,14 @@ Bases: [`Protocol`](https://docs.python.org/3/library/typing.html#typing.Protoco
 
 Decides what enters and leaves the hot tier.
 
-#### admit(key, stats, , now)
+#### admit(key, stats, `*`, now)
 
 Whether `key` (with its `stats`, or `None` if unseen) may enter hot at time `now`.
 
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-#### on_hot_access(key, stats, , admitted)
+#### on_hot_access(key, stats, `*`, admitted)
 
 `key` was accessed in hot; `admitted`: it was not there before.
 
@@ -135,7 +135,7 @@ Whether `key` (with its `stats`, or `None` if unseen) may enter hot at time `now
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### to_release(hot_stats, , hot_bytes, budget_bytes, now)
+#### to_release(hot_stats, `*`, hot_bytes, budget_bytes, now)
 
 Keys to release from hot, given hot usage versus `budget_bytes`, at time `now`.
 
@@ -148,7 +148,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 What one sweep did: the keys released and the hot bytes before and after.
 
-### *class* xdol.tiering.TieredStore(hot, cold, , budget_bytes, policy=None, tracker=None, max_item_fraction=1.0)
+### *class* xdol.tiering.TieredStore(hot, cold, `*`, budget_bytes, policy=None, tracker=None, max_item_fraction=1.0)
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -182,7 +182,7 @@ Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exceptio
 
 Base class of tiering errors.
 
-### xdol.tiering.local_paths(store, , path_of=None)
+### xdol.tiering.local_paths(store, `*`, path_of=None)
 
 Read-only `{key: real file path}`; materialises each key into `hot`.
 
@@ -223,7 +223,7 @@ A snapshot of the store: hot and cold sizes, budget, pinned keys and the last sw
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### xdol.tiering.sweep(store, , exclude=())
+### xdol.tiering.sweep(store, `*`, exclude=())
 
 Release hot copies, lowest priority first, down to the low watermark.
 

@@ -111,7 +111,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Sentinel object indicating a value that hasn’t been retrieved yet.
 
-### *class* xdol.updating.StringEnum(new_class_name, , names, , module=None, qualname=None, type=None, start=1, boundary=None)
+### *class* xdol.updating.StringEnum(new_class_name, `/`, names, `*`, module=None, qualname=None, type=None, start=1, boundary=None)
 
 Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
 
@@ -434,7 +434,7 @@ Each key is tested once with `in` on each mapping; where that is a request
 {'a': 1, 'b': 2, 'c': 30}
 ```
 
-### xdol.updating.verify(, master, copy, key_info_for=None, keys_to_consider=None)
+### xdol.updating.verify(`*`, master, copy, key_info_for=None, keys_to_consider=None)
 
 Compare `copy` with `master` without writing anything.
 

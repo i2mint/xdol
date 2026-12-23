@@ -56,14 +56,14 @@ Fix it by giving the object a `__cache_key__()` method, dropping the argument fr
 the key (`make_key_func(f, drop=[...])`), or passing `on_unstable="ignore"` if
 you accept a key that may change between runs.
 
-### xdol.keys.hash_payload(payload, , digest='sha256', length=32)
+### xdol.keys.hash_payload(payload, `*`, digest='sha256', length=32)
 
 Hash an already-normalized JSON-able `payload` to a short hex string.
 
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### xdol.keys.make_key_func(func=None, , drop=(), apply_defaults=False, collapse_whitespace=False, on_unstable='raise', digest='sha256', length=32, prefix='')
+### xdol.keys.make_key_func(func=None, `*`, drop=(), apply_defaults=False, collapse_whitespace=False, on_unstable='raise', digest='sha256', length=32, prefix='')
 
 Build a key function `(*args, **kwargs) -> str`, customized.
 
@@ -95,7 +95,7 @@ True
 True
 ```
 
-### xdol.keys.normalize(obj, , collapse_whitespace=False, on_unstable='raise')
+### xdol.keys.normalize(obj, `*`, collapse_whitespace=False, on_unstable='raise')
 
 Recursively reduce `obj` to a JSON-able structure that is equal for equal meaning.
 
