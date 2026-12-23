@@ -86,3 +86,4 @@ def test_equal_arrays_of_a_subclass_and_ranges_are_equal():
     zeros = np.zeros((2, 3)).view(Sub)
     assert not _differ(zeros, zeros.copy()) and _differ(zeros, zeros + 1)
     assert not _differ(np.arange(3), range(3))
+    assert not _differ(b"abc", memoryview(b"abc"))

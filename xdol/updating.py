@@ -261,7 +261,8 @@ def _get_key_decisions(
 
 
 def _is_array(x) -> bool:
-    return isinstance(getattr(x, "shape", None), tuple)
+    # a memoryview has a shape too, but compares with bytes as a whole
+    return isinstance(getattr(x, "shape", None), tuple) and type(x) is not memoryview
 
 
 def _shape(x) -> tuple:
@@ -277,7 +278,7 @@ def _differ(a, b) -> bool:
     """Whether ``a != b``; ``True`` ("different") when they cannot be compared.
 
     An elementwise result (of arrays, dataframes) counts as different if any element
-    differs, a missing value (NaN, NA) differing from everything. Arrays of different
+    differs, a NaN or a pandas NA differing from everything. Arrays of different
     shapes are different, also where ``!=`` broadcasts.
     """
     try:
