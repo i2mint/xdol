@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 2.760122537612915,
+  "collection_duration_seconds": 3.533071517944336,
   "commit_message": "Iterate a Registry in the order of registration (#68)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "ea06a29d0cdf6f69b18c4cea568401e83f39c86b",
   "metrics": {
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15267,
-      "comment_lines_ratio": 0.05616357221950403,
-      "docs_lines": 40292,
-      "empty_lines": 35183,
-      "empty_lines_ratio": 0.12942968241296982,
-      "files_analyzed": 594,
-      "function_lines": 122487,
-      "function_lines_ratio": 0.4505998212124445,
-      "mean_lines_per_function": 16.64904172896561,
-      "num_classes": 1703,
-      "num_functions": 7357,
+      "comment_lines": 15299,
+      "comment_lines_ratio": 0.055910858379136945,
+      "docs_lines": 40288,
+      "empty_lines": 35473,
+      "empty_lines_ratio": 0.12963761548356917,
+      "files_analyzed": 604,
+      "function_lines": 123756,
+      "function_lines_ratio": 0.45227166413284997,
+      "mean_lines_per_function": 16.624932831810856,
+      "num_classes": 1715,
+      "num_functions": 7444,
       "pypi_version": "0.1.46",
-      "total_lines": 271831
+      "total_lines": 273632
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -34,14 +34,14 @@
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-23T15:36:49Z",
+      "last_success_timestamp": "2026-12-23T15:47:42Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/xdol/actions/runs/51370145434",
+      "run_url": "https://github.com/i2mint/xdol/actions/runs/51372906583",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T15:47:42.669394Z",
+  "timestamp": "2026-12-23T15:47:53.813022Z",
   "workflow_status": {}
 }
